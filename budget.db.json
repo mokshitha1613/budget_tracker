@@ -1,0 +1,29 @@
+{
+  "transactions": [
+    { "id": 1, "description": "Monthly salary", "amount": 85000, "category": "Salary", "type": "income", "date": "2026-06-01", "created_at": "2026-06-13T00:00:00Z" },
+    { "id": 2, "description": "Apartment rent", "amount": 22000, "category": "Rent", "type": "expense", "date": "2026-06-02", "created_at": "2026-06-13T00:00:00Z" },
+    { "id": 3, "description": "Grocery run", "amount": 4500, "category": "Food", "type": "expense", "date": "2026-06-05", "created_at": "2026-06-13T00:00:00Z" },
+    { "id": 4, "description": "Freelance project", "amount": 15000, "category": "Freelance", "type": "income", "date": "2026-06-07", "created_at": "2026-06-13T00:00:00Z" },
+    { "id": 5, "description": "Metro monthly pass", "amount": 1200, "category": "Transport", "type": "expense", "date": "2026-06-08", "created_at": "2026-06-13T00:00:00Z" },
+    { "id": 6, "description": "Electricity bill", "amount": 2800, "category": "Utilities", "type": "expense", "date": "2026-06-10", "created_at": "2026-06-13T00:00:00Z" },
+    { "id": 7, "description": "Dividend payout", "amount": 3500, "category": "Investment", "type": "income", "date": "2026-05-15", "created_at": "2026-06-13T00:00:00Z" },
+    { "id": 8, "description": "Streaming subscriptions", "amount": 800, "category": "Entertainment", "type": "expense", "date": "2026-05-20", "created_at": "2026-06-13T00:00:00Z" },
+    { "id": 9, "description": "Doctor visit", "amount": 1500, "category": "Health", "type": "expense", "date": "2026-05-22", "created_at": "2026-06-13T00:00:00Z" },
+    { "id": 10, "description": "Monthly salary", "amount": 85000, "category": "Salary", "type": "income", "date": "2026-05-01", "created_at": "2026-06-13T00:00:00Z" },
+    { "id": 11, "description": "Apartment rent", "amount": 22000, "category": "Rent", "type": "expense", "date": "2026-05-02", "created_at": "2026-06-13T00:00:00Z" },
+    { "id": 12, "description": "Weekend dining", "amount": 3200, "category": "Food", "type": "expense", "date": "2026-05-18", "created_at": "2026-06-13T00:00:00Z" }
+  ],
+  "categories": [
+    { "id": 1, "name": "Salary", "type": "income", "color": "#3B6D11" },
+    { "id": 2, "name": "Freelance", "type": "income", "color": "#97C459" },
+    { "id": 3, "name": "Investment", "type": "income", "color": "#639922" },
+    { "id": 4, "name": "Food", "type": "expense", "color": "#A32D2D" },
+    { "id": 5, "name": "Rent", "type": "expense", "color": "#A32D2D" },
+    { "id": 6, "name": "Transport", "type": "expense", "color": "#185FA5" },
+    { "id": 7, "name": "Entertainment", "type": "expense", "color": "#E24B4A" },
+    { "id": 8, "name": "Utilities", "type": "expense", "color": "#378ADD" },
+    { "id": 9, "name": "Health", "type": "expense", "color": "#E24B4A" },
+    { "id": 10, "name": "Other", "type": "expense", "color": "#888780" }
+  ],
+  "nextId": 13
+}

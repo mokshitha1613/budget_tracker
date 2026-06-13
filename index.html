@@ -1,0 +1,142 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Finance Tracker</title>
+<style>
+  body { font-family: Arial, sans-serif; max-width: 700px; margin: 30px auto; padding: 0 15px; background:#f5f6fa; }
+  h1 { text-align:center; }
+  .card { background:#fff; padding:15px; border-radius:8px; margin-bottom:15px; box-shadow:0 1px 3px rgba(0,0,0,.1); }
+  input, select, button { padding:8px; margin:4px 0; width:100%; box-sizing:border-box; }
+  button { background:#4361ee; color:#fff; border:none; border-radius:5px; cursor:pointer; }
+  button:hover { background:#3a0ca3; }
+  table { width:100%; border-collapse:collapse; }
+  th, td { padding:8px; border-bottom:1px solid #eee; text-align:left; }
+  .income { color:green; }
+  .expense { color:red; }
+  .del { background:#e63946; width:auto; padding:4px 8px; }
+  .stats span { display:inline-block; margin-right:20px; font-weight:bold; }
+</style>
+</head>
+<body>
+
+<h1>💰 Finance Tracker</h1>
+
+<div class="card">
+  <h3>Add Transaction</h3>
+  <input id="description" placeholder="Description">
+  <input id="amount" type="number" placeholder="Amount" min="0" step="0.01">
+  <input id="category" list="categoriesList" placeholder="Category">
+  <datalist id="categoriesList"></datalist>
+  <label for="type" style="display:block;margin-top:6px;">Type</label>
+  <select id="type" aria-label="Transaction type">
+    <option value="expense">Expense</option>
+    <option value="income">Income</option>
+  </select>
+  <label for="date" style="display:block;margin-top:6px;">Date</label>
+  <input id="date" type="date" title="Transaction date">
+  <button onclick="addTransaction()">Add</button>
+</div>
+
+<div class="card stats" id="stats"></div>
+
+<div class="card">
+  <h3>Transactions</h3>
+  <table>
+    <thead><tr><th>Date</th><th>Description</th><th>Category</th><th>Amount</th><th></th></tr></thead>
+    <tbody id="txBody"></tbody>
+  </table>
+</div>
+
+<script>
+const API_BASE = 'http://localhost:3000/api';
+
+async function loadCategories() {
+  try {
+    const res = await fetch(`${API_BASE}/categories`);
+    const data = await res.json();
+    const list = document.getElementById('categoriesList');
+    list.innerHTML = '';
+    data.forEach(c => {
+      const opt = document.createElement('option');
+      opt.value = c.name;
+      list.appendChild(opt);
+    });
+  } catch (err) {
+    console.warn('Failed to load categories', err);
+  }
+}
+
+async function loadTransactions() {
+  const res = await fetch(`${API_BASE}/transactions`);
+  const data = await res.json();
+  const body = document.getElementById('txBody');
+  body.innerHTML = '';
+  data.forEach(tx => {
+    const row = document.createElement('tr');
+    row.innerHTML = `
+      <td>${tx.date}</td>
+      <td>${tx.description}</td>
+      <td>${tx.category}</td>
+      <td class="${tx.type}">${tx.type === 'expense' ? '-' : '+'}${Number(tx.amount).toFixed(2)}</td>
+      <td><button class="del" onclick="deleteTransaction(${tx.id})">X</button></td>
+    `;
+    body.appendChild(row);
+  });
+}
+
+async function loadStats() {
+  const res = await fetch(`${API_BASE}/stats`);
+  const data = await res.json();
+  const income = data.find(d => d.type === 'income')?.total || 0;
+  const expense = data.find(d => d.type === 'expense')?.total || 0;
+  document.getElementById('stats').innerHTML = `
+    <span style="color:green">Income: ${Number(income).toFixed(2)}</span>
+    <span style="color:red">Expense: ${Number(expense).toFixed(2)}</span>
+    <span>Balance: ${(income - expense).toFixed(2)}</span>
+  `;
+}
+
+async function addTransaction() {
+  const body = {
+    description: document.getElementById('description').value,
+    amount: document.getElementById('amount').value,
+    category: document.getElementById('category').value,
+    type: document.getElementById('type').value,
+    date: document.getElementById('date').value
+  };
+
+  const res = await fetch(`${API_BASE}/transactions`, {
+    method: 'POST',
+    headers: { 'Content-Type': 'application/json' },
+    body: JSON.stringify(body)
+  });
+
+  if (res.ok) {
+    document.getElementById('description').value = '';
+    document.getElementById('amount').value = '';
+    document.getElementById('category').value = '';
+    document.getElementById('date').value = '';
+    loadTransactions();
+    loadStats();
+    loadCategories();
+  } else {
+    const err = await res.json();
+    alert(err.error);
+  }
+}
+
+async function deleteTransaction(id) {
+  await fetch(`${API_BASE}/transactions/${id}`, { method: 'DELETE' });
+  loadTransactions();
+  loadStats();
+}
+
+loadTransactions();
+loadStats();
+  loadCategories();
+</script>
+
+</body>
+</html>
